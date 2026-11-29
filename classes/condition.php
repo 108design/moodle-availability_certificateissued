@@ -170,7 +170,7 @@ class condition extends \core_availability\condition {
         if ($this->settings->archive !== 'all') {
             $details[] = get_string('archive_' . $this->settings->archive, 'availability_certificateissued');
         }
-        $a = (object)['template' => $name, 'details' => ' (' . implode('; ', $details) . ')'];
+        $a = (object)['template' => $name, 'details' => implode('; ', $details)];
         $positive = $this->settings->received !== (bool)$not;
         return get_string($positive ? 'description_received' : 'description_notreceived',
             'availability_certificateissued', $a);
